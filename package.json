@@ -2,13 +2,12 @@
   "name": "sentrysafe-team-vault",
   "version": "0.1.0",
   "private": true,
-  "description": "SentrySafe Team Vault project infrastructure",
   "scripts": {
-    "lint": "eslint .",
-    "test": "jest --passWithNoTests"
-  },
-  "devDependencies": {
-    "eslint": "^9.0.0",
-    "jest": "^30.0.0"
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "test:backend": "npm --prefix backend run test",
+    "migrate": "npm --prefix backend run migrate"
   }
 }

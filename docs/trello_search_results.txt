@@ -1,0 +1,12 @@
+Card: ARC-003 — Cryptography & Secret Handling Design (List: 📌 NEXT UP / READY)
+   -> - Define secure secret handling between frontend and backend.
+
+Card: ARC-004 — UX Flows & Figma Screens (List: 📌 NEXT UP / READY)
+   -> **Status:** Figma design completed and ready for frontend implementation.
+
+Card: DEV-010 — Frontend Vault, Request & Administration UI (List: 📌 NEXT UP / READY)
+   -> Implement the React UI for the Secret Vault, access requests, approvals, and administration workflows.
+
+Card: DEV-004 — Encrypted Secret Vault CRUD (List: 🟢 IN PROGRESS)
+   -> - Connect React frontend to NestJS backend.
+

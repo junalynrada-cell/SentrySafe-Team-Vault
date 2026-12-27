@@ -1,0 +1,342 @@
+{
+  "lists": [
+    {
+      "id": "6aa53fa6631098001ea21efd",
+      "name": "\ud83d\udccb BACKLOG",
+      "closed": false,
+      "color": null,
+      "idBoard": "6a9919e84aa5675a96131a61",
+      "pos": 16384,
+      "subscribed": false,
+      "softLimit": null,
+      "type": null,
+      "datasource": {
+        "filter": false
+      }
+    },
+    {
+      "id": "6aa54207f3f69e3d9e9dca80",
+      "name": "\ud83d\udccc NEXT UP / READY",
+      "closed": false,
+      "color": null,
+      "idBoard": "6a9919e84aa5675a96131a61",
+      "pos": 32768,
+      "subscribed": false,
+      "softLimit": null,
+      "type": null,
+      "datasource": {
+        "filter": false
+      }
+    },
+    {
+      "id": "6aa542ee1a60c6af668e8ef3",
+      "name": "\ud83d\udfe2 IN PROGRESS",
+      "closed": false,
+      "color": null,
+      "idBoard": "6a9919e84aa5675a96131a61",
+      "pos": 49152,
+      "subscribed": false,
+      "softLimit": null,
+      "type": null,
+      "datasource": {
+        "filter": false
+      }
+    },
+    {
+      "id": "6aa5433557e73e2ca357557c",
+      "name": "\ud83d\udfe0 BLOCKED / REVIEW",
+      "closed": false,
+      "color": null,
+      "idBoard": "6a9919e84aa5675a96131a61",
+      "pos": 65536,
+      "subscribed": false,
+      "softLimit": null,
+      "type": null,
+      "datasource": {
+        "filter": false
+      }
+    },
+    {
+      "id": "6aa54836188e93fdc271146b",
+      "name": "DONE \u2705",
+      "closed": false,
+      "color": null,
+      "idBoard": "6a9919e84aa5675a96131a61",
+      "pos": 81920,
+      "subscribed": false,
+      "softLimit": null,
+      "type": null,
+      "datasource": {
+        "filter": false
+      }
+    }
+  ],
+  "cards_by_list": {
+    "\ud83d\udccb BACKLOG": [
+      {
+        "id": "6aa53fba2bc7a73234c5d75d",
+        "name": "REQ-001 \u2014 Authentication & Session Security",
+        "desc": "REQUIREMENT\n\nThe system shall provide secure user authentication and protect active user sessions.\n\nFUNCTIONAL REQUIREMENTS\n\n- Users shall be able to log in using valid credentials.\n- Invalid credentials shall be rejected.\n- Users shall be able to log out securely.\n- Authenticated sessions shall be protected from unauthorized use.\n- Sessions shall automatically lock after 30 minutes of inactivity.\n- Locked sessions shall require authentication again before protected information can be accessed.\n- Logout shall invalidate the active session.\n\nSECURITY REQUIREMENTS\n\n- Passwords shall not be stored in plaintext.\n- Protected routes shall require authentication.\n- Session invalidation shall prevent continued unauthorized access.\n\nRELATED USER STORIES\n\n- US-003 \u2014 Secure Authentication\n- US-004 \u2014 Automatic Session Lock\n\nRELATED TEST CASES\n\n- TC-003 \u2014 Valid/Invalid Login\n- TC-004 \u2014 Automatic Session Lock\n\nDEFINITION OF DONE\n\n- Authentication implemented\n- Session management implemented\n- 30-minute inactivity lock implemented\n- Authentication tests passed\n- Code reviewed\n- CI checks passed",
+        "url": "https://trello.com/c/DXLhyrmw/53-req-001-authentication-session-security",
+        "pos": 140737488355328,
+        "labels": []
+      },
+      {
+        "id": "6aa53fefc68735c675f0c408",
+        "name": "REQ-002 \u2014 Organizations, Users & RBAC",
+        "desc": "REQUIREMENT\n\nThe system shall enforce role-based access control so users can only perform actions permitted by their assigned role.\n\nSUPPORTED ROLES\n\n- User/Developer\n- Approver\n- Administrator\n- Auditor\n\nFUNCTIONAL REQUIREMENTS\n\n- Administrators shall manage organization members.\n- Administrators shall assign and modify user roles.\n- The system shall enforce role-based permissions.\n- Users shall only access functions allowed by their role.\n- Removing permissions shall revoke affected access.\n- Removing a user from the organization shall invalidate their vault access.\n- Administrator access to secrets shall remain controlled and auditable.\n\nSECURITY REQUIREMENTS\n\n- Unauthorized functions shall be inaccessible.\n- Unauthorized users shall not bypass role restrictions.\n- Permission changes shall take effect on active access where required.\n\nRELATED USER STORIES\n\n- US-005 \u2014 Role-Based Access Control\n- US-012 \u2014 Revoke Active Access\n- US-013 \u2014 Organization Membership Removal\n- US-014 \u2014 Administrator Access Control\n\nRELATED TEST CASES\n\n- TC-005 \u2014 Role Assignment/Permission Change\n- TC-012 \u2014 Access Revoked After Permission Removal\n- TC-013 \u2014 Removed Organization Member Loses Vault Access\n- TC-014 \u2014 Administrator Secret-Access Control\n\nDEFINITION OF DONE\n\n- Roles implemented\n- Permissions implemented\n- RBAC enforced\n- Revocation implemented\n- Organization membership handling implemented\n- RBAC tests passed\n- Code reviewed\n- CI checks passed",
+        "url": "https://trello.com/c/skNv5wOp/54-req-002-organizations-users-rbac",
+        "pos": 140737488371712,
+        "labels": []
+      },
+      {
+        "id": "6aa5401f3f736f1a40e8af1c",
+        "name": "REQ-003 \u2014 Secure Secret Vault",
+        "desc": "REQUIREMENT\n\nThe system shall securely store and manage sensitive credentials and secrets.\n\nSUPPORTED SECRET TYPES\n\n- API keys\n- Service tokens\n- Database credentials\n- Cloud credentials\n- Encryption keys\n- Other sensitive credentials\n\nFUNCTIONAL REQUIREMENTS\n\n- Authorized users shall be able to create secrets.\n- Users shall be able to view permitted secret metadata.\n- Authorized users shall be able to update secrets.\n- Secrets shall be securely stored.\n- Secret values shall not be stored as plaintext.\n- Secret lifecycle management shall be supported.\n\nSECURITY REQUIREMENTS\n\n- Secrets shall be encrypted at rest.\n- Access to secrets shall require authorization.\n- Sensitive values shall not be exposed unnecessarily.\n- Plaintext secrets shall not be committed to source code or configuration.\n\nRELATED USER STORIES\n\n- US-006 \u2014 Secure Secret Creation\n- US-020 \u2014 Secret Encryption\n\nRELATED TEST CASES\n\n- TC-006 \u2014 Authorized Secret Creation\n- TC-020 \u2014 Secret Encryption at Rest\n\nDEFINITION OF DONE\n\n- Secret CRUD implemented\n- Encryption implemented\n- Authorization enforced\n- Database storage secured\n- Security tests passed\n- Code reviewed\n- CI checks passed",
+        "url": "https://trello.com/c/c5jhrFOv/55-req-003-secure-secret-vault",
+        "pos": 140737488388096,
+        "labels": []
+      },
+      {
+        "id": "6aa5410279edb849faaff3c8",
+        "name": "REQ-004 \u2014 Secret Masking & Authorized Access",
+        "desc": "REQUIREMENT\n\nThe system shall protect secret values from unnecessary exposure by keeping sensitive values masked by default.\n\nFUNCTIONAL REQUIREMENTS\n\n- Secret values shall be masked by default.\n- Authorized users shall be able to reveal secrets when permitted.\n- Authorized users may copy credentials when permitted.\n- Unauthorized users shall be denied access.\n- Secret reveal actions shall be auditable.\n- Credential copy actions shall be auditable.\n\nSECURITY REQUIREMENTS\n\n- Secrets shall not be displayed unnecessarily.\n- Unauthorized users shall never receive the secret value.\n- Reveal and copy actions shall require appropriate authorization.\n\nRELATED USER STORIES\n\n- US-007 \u2014 Secret Masking\n- US-008 \u2014 Unauthorized Access Prevention\n\nRELATED TEST CASES\n\n- TC-007 \u2014 Secret Masking\n- TC-008 \u2014 Unauthorized Secret Access Denied\n\nDEFINITION OF DONE\n\n- Masking implemented\n- Authorized reveal implemented\n- Unauthorized access blocked\n- Copy protection implemented\n- Audit events implemented\n- Tests passed",
+        "url": "https://trello.com/c/89iJOf2j/56-req-004-secret-masking-authorized-access",
+        "pos": 140737488404480,
+        "labels": []
+      },
+      {
+        "id": "6aa5415d6765b5b26992da15",
+        "name": "REQ-005 \u2014 Temporary Access Request & Approval",
+        "desc": "REQUIREMENT\n\nThe system shall allow users to request temporary access to specific secrets and require appropriate approval.\n\nACCESS REQUEST MUST INCLUDE\n\n- Requester\n- Requested secret\n- Reason for access\n- Requested duration\n- Request timestamp\n- Request status\n\nSTANDARD TEMPORARY ACCESS\n\n- 30 minutes\n\nREQUEST STATUS\n\n- Pending\n- Approved\n- Rejected\n- Expired\n- Revoked\n\nAPPROVAL WORKFLOW\n\nPending\n\u2193\nApproved / Rejected\n\nApproved\n\u2193\nActive Temporary Access\n\nFUNCTIONAL REQUIREMENTS\n\n- Users shall submit access requests for specific secrets.\n- Users shall provide a reason for access.\n- Users shall specify the requested duration.\n- Approvers shall review requests.\n- Approvers shall approve or reject requests.\n- Users shall be able to view request status.\n\nSECURITY REQUIREMENTS\n\n- Temporary access shall be limited in duration.\n- Access shall only be granted after required approval.\n- Access requests shall be traceable.\n\nRELATED USER STORIES\n\n- US-001 \u2014 Request Temporary Access\n- US-009 \u2014 Access Request Status\n- US-010 \u2014 Approve or Reject Access Requests\n\nRELATED TEST CASES\n\n- TC-001 \u2014 Complete Temporary-Access Request\n- TC-009 \u2014 View Access-Request Status\n- TC-010 \u2014 Approver Approval/Rejection\n\nDEFINITION OF DONE\n\n- Request form implemented\n- Approval workflow implemented\n- 30-minute duration supported\n- Request status implemented\n- Approval/rejection implemented\n- Tests passed",
+        "url": "https://trello.com/c/jloYyc2g/57-req-005-temporary-access-request-approval",
+        "pos": 140737488420864,
+        "labels": []
+      },
+      {
+        "id": "6aa541954992f6235faef957",
+        "name": "REQ-006 \u2014 Access Expiration & Revocation",
+        "desc": "REQUIREMENT\n\nTemporary access shall automatically become invalid when the authorized duration ends or when the user's authorization is revoked.\n\nSTANDARD DURATION\n\n- 30 minutes\n\nACCESS LIFECYCLE\n\nApproved\n\u2193\nActive\n\u2193\nExpired\n\nOR\n\nActive\n\u2193\nRevoked\n\nFUNCTIONAL REQUIREMENTS\n\n- Temporary access shall expire exactly at its configured expiration time.\n- Expired access shall be denied.\n- Expired permissions shall no longer allow secret access.\n- Expired requests shall not be approved.\n- Active access shall be revoked when permissions are removed.\n- Access shall be invalidated when organization membership is removed.\n- The system shall record access expiration and revocation events.\n\nEDGE CASES\n\n- Request expires before approval.\n- User loses permission while access is active.\n- User is removed from the organization.\n- User attempts to reveal a secret after access expiration.\n\nRELATED USER STORIES\n\n- US-002 \u2014 Automatic Temporary Access Expiration\n- US-011 \u2014 Prevent Approval of Expired Requests\n- US-012 \u2014 Revoke Active Access\n- US-013 \u2014 Organization Membership Removal\n\nRELATED TEST CASES\n\n- TC-002 \u2014 30-Minute Temporary Access Expiration\n- TC-011 \u2014 Expired Request Cannot Be Approved\n- TC-012 \u2014 Access Revoked After Permission Removal\n- TC-013 \u2014 Removed Organization Member Loses Vault Access\n\nDEFINITION OF DONE\n\n- Expiration implemented\n- 30-minute access implemented\n- Revocation implemented\n- Expired access blocked\n- Stale request protection implemented\n- Edge cases tested",
+        "url": "https://trello.com/c/pBxiES8i/58-req-006-access-expiration-revocation",
+        "pos": 140737488437248,
+        "labels": []
+      },
+      {
+        "id": "6aa541bf9626a14962c70d47",
+        "name": "REQ-007 \u2014 Audit Logging & Security Monitoring",
+        "desc": "REQUIREMENT\n\nThe system shall record security-sensitive activities to provide accountability, traceability, and investigation capability.\n\nAUDIT EVENTS\n\n- Login\n- Logout\n- Secret access\n- Secret reveal\n- Credential copy\n- Access request\n- Approval\n- Rejection\n- Access expiration\n- Access revocation\n- Permission changes\n- Denied access\n- Organization membership changes\n\nFUNCTIONAL REQUIREMENTS\n\n- Security-sensitive actions shall generate audit events.\n- Audit events shall include sufficient information for investigation.\n- Auditors shall be able to review security activity.\n- Audit records shall be protected from unauthorized modification.\n\nSECURITY REQUIREMENTS\n\n- Audit logs shall not be editable by unauthorized users.\n- Security events shall remain traceable.\n- Sensitive actions shall be attributable to a user.\n\nRELATED USER STORIES\n\n- US-015 \u2014 Audit Sensitive Actions\n- US-016 \u2014 Protect Audit Logs\n- US-017 \u2014 Permission-aware search/filter\n\nRELATED TEST CASES\n\n- TC-015 \u2014 Sensitive Actions Audited\n- TC-016 \u2014 Audit Log Protection\n\nDEFINITION OF DONE\n\n- Audit event system implemented\n- Security events recorded\n- Audit log interface implemented\n- Access controls implemented\n- Audit protection tested",
+        "url": "https://trello.com/c/eMs5sGCx/59-req-007-audit-logging-security-monitoring",
+        "pos": 140737488453632,
+        "labels": []
+      },
+      {
+        "id": "6aa541e0bf78a884890a5b3a",
+        "name": "REQ-008 \u2014 Secure Development & CI/CD",
+        "desc": "REQUIREMENT\n\nThe development process shall automatically check the application for common security and quality risks before changes are integrated.\n\nSECURITY CHECKS\n\n- Secret scanning\n- Dependency vulnerability scanning\n- Encryption/security verification\n- Static/code security analysis\n\nQUALITY CHECKS\n\n- Linting\n- Automated tests\n- Build verification\n\nCI/CD REQUIREMENTS\n\n- Pull requests shall trigger automated checks.\n- Failed security or quality checks shall prevent successful integration.\n- Changes shall be reviewed before merging.\n- Security issues shall be identified before release whenever possible.\n\nRELATED USER STORIES\n\n- US-018 \u2014 Secret Scanning\n- US-019 \u2014 Dependency Vulnerability Scanning\n- US-021 \u2014 CI/CD Security Checks\n\nRELATED TEST CASES\n\n- TC-018 \u2014 Secret Scanning Detects Test Secret\n- TC-019 \u2014 Dependency Vulnerability Scanning\n- TC-021 \u2014 Automated Security Checks in CI/CD\n\nDEFINITION OF DONE\n\n- CI pipeline configured\n- Automated tests running\n- Secret scanning configured\n- Dependency scanning configured\n- Code/security analysis configured\n- Pull-request checks passing",
+        "url": "https://trello.com/c/vpbtJsIu/60-req-008-secure-development-ci-cd",
+        "pos": 140737488470016,
+        "labels": []
+      }
+    ],
+    "\ud83d\udccc NEXT UP / READY": [
+      {
+        "id": "6aa5421bfea8809be2dd5082",
+        "name": "ARC-001 \u2014 Threat Model & Security Architecture",
+        "desc": "**Description:**\n\n> Define the security architecture and threat model for SentrySafe Team Vault.\n>\n> **Scope:**\n>\n> - Identify assets and sensitive data.\n> - Identify potential threats and attack surfaces.\n> - Define security controls for secrets, access, sessions, and audit events.\n> - Align architecture with the principle: \u201cAccess should be intentional, limited, observable, and temporary whenever possible.\u201d\n>\n> **Related Requirements:** REQ-001, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007\n>\n> **Output:** Approved threat model and security architecture documentation.\n>\n> **Ready when:** System assets, trust boundaries, roles, and major security risks are identified.",
+        "url": "https://trello.com/c/T1KOyn6y/61-arc-001-threat-model-security-architecture",
+        "pos": 140737488355328,
+        "labels": []
+      },
+      {
+        "id": "6aa54225761d42d878a2bb65",
+        "name": "ARC-002 \u2014 Data Model, API Contracts & State Machines",
+        "desc": "Define the database entities, relationships, API contracts, and state transitions required by the application.\n\n**Scope:**\n\n- Define PostgreSQL entities and relationships.\n- Define request/response formats for REST APIs.\n- Define access-request states such as Pending, Approved, Rejected, and Expired.\n- Define temporary-access and session state transitions.\n\n**Related Requirements:** REQ-002, REQ-003, REQ-005, REQ-006, REQ-007\n\n**Output:** Data model, API contract, and state-machine documentation.\n\n**Ready when:** Required entities, API inputs/outputs, and state transitions are agreed by the team.",
+        "url": "https://trello.com/c/PhcjuiFk/62-arc-002-data-model-api-contracts-state-machines",
+        "pos": 140737488371712,
+        "labels": []
+      },
+      {
+        "id": "6aa542310056cbef32e90bc2",
+        "name": "ARC-003 \u2014 Cryptography & Secret Handling Design",
+        "desc": "Define how secrets are encrypted, stored, retrieved, masked, and handled throughout the application.\n\n**Scope:**\n\n- Define encryption approach for secrets at rest.\n- Define secure secret handling between frontend and backend.\n- Define masking and authorized reveal behavior.\n- Define key-handling and protection requirements.\n\n**Related Requirements:** REQ-003, REQ-004\n**User Stories:** US-006, US-007, US-008, US-020\n**Test Cases:** TC-006, TC-007, TC-008, TC-020\n\n**Output:** Cryptography and secret-handling design.\n\n**Ready when:** Encryption, masking, reveal, and key-handling rules are defined.",
+        "url": "https://trello.com/c/1MolmKmp/63-arc-003-cryptography-secret-handling-design",
+        "pos": 140737488388096,
+        "labels": []
+      },
+      {
+        "id": "6aa5423dd227da8f22d49b23",
+        "name": "ARC-004 \u2014 UX Flows & Figma Screens",
+        "desc": "Define and complete the UX flows and Figma screens for the SentrySafe Team Vault application.\n\n**Completed outputs:**\n\n- Dashboard\n- Secrets Vault\n- Create Secret\n- Credential Details\n- Access Requests\n- Active Access\n- Approval Queue\n- Audit Logs\n- Team Members\n- Settings\n\n**Status:** Figma design completed and ready for frontend implementation.",
+        "url": "https://trello.com/c/NXntrIxD/64-arc-004-ux-flows-figma-screens",
+        "pos": 140737488404480,
+        "labels": []
+      },
+      {
+        "id": "6aa5424f17c769c9246b726b",
+        "name": "DEV-001 \u2014 Backend Application Foundation",
+        "desc": "Establish the NestJS backend foundation for the SentrySafe Team Vault REST API.\n\n**Scope:**\n\n- Set up the NestJS application structure.\n- Configure the backend application entry point.\n- Configure `AppModule`.\n- Prepare the backend for REST API development.\n- Configure CORS and application startup.\n- Establish the foundation for connecting backend services to PostgreSQL.\n\n**Related Requirements:** REQ-001, REQ-003\n**Output:** Working NestJS backend foundation ready for feature development.\n\n**Ready when:** Backend structure and application startup are working and the project can begin implementing API features.",
+        "url": "https://trello.com/c/lrAiPsXb/65-dev-001-backend-application-foundation",
+        "pos": 140737488420864,
+        "labels": []
+      },
+      {
+        "id": "6aa54256f56eb3b0c721177f",
+        "name": "DEV-002 \u2014 Authentication & Session Management",
+        "desc": "Implement authentication and session security for users accessing the SentrySafe Team Vault.\n\n**Scope:**\n\n- Support secure user authentication.\n- Implement authenticated sessions.\n- Implement automatic session locking after **30 minutes of inactivity**.\n- Require re-authentication after session lock.\n- Support secure logout.\n- Prepare authentication for role-based access control.\n\n**Related Requirement:** REQ-001 \u2014 Authentication & Session Security\n**User Stories:** US-003, US-004\n**Test Cases:** TC-003, TC-004\n\n**Output:** Secure authentication and session-management functionality.\n\n**Ready when:** Authentication flow, session behavior, and re-authentication requirements are defined.",
+        "url": "https://trello.com/c/lWj4Ea1O/66-dev-002-authentication-session-management",
+        "pos": 140737488437248,
+        "labels": []
+      },
+      {
+        "id": "6aa542618db895d3c6957af2",
+        "name": "DEV-003 \u2014 Organizations, Users, RBAC & Revocation",
+        "desc": "Implement organization membership, user roles, role-based permissions, and access revocation for the SentrySafe Team Vault.\n\n**Scope:**\n\n- Manage organization users and membership.\n- Define roles such as Developer, Approver, Administrator, and Auditor.\n- Implement role-based permissions.\n- Prevent unauthorized access to protected resources.\n- Revoke access when permissions are removed.\n- Revoke vault access when a user is removed from the organization.\n- Support administrator access controls.\n\n**Related Requirement:** REQ-002 \u2014 Organizations, Users & RBAC\n**User Stories:** US-005, US-012, US-013, US-014\n**Test Cases:** TC-005, TC-012, TC-013, TC-014\n\n**Output:** Working RBAC, organization membership, and access-revocation controls.\n\n**Ready when:** Roles, permissions, organization membership rules, and revocation behavior are agreed.",
+        "url": "https://trello.com/c/CuCNwTiE/67-dev-003-organizations-users-rbac-revocation",
+        "pos": 140737488453632,
+        "labels": []
+      },
+      {
+        "id": "6aa5426c24e3f159843854e9",
+        "name": "DEV-004 \u2014 Encrypted Secret Vault CRUD",
+        "desc": "Implement the Secret Vault CRUD functionality for creating, viewing, updating, and deleting secrets.\n\n**Related:** REQ-003 \u2014 Secure Secret Vault\n**User Stories:** US-006, US-020\n**Test Cases:** TC-006, TC-020\n\n**Ready when:** Database schema, API contract, and basic Vault UI requirements are defined.",
+        "url": "https://trello.com/c/4s91veUh/68-dev-004-encrypted-secret-vault-crud",
+        "pos": 140737488470016,
+        "labels": []
+      },
+      {
+        "id": "6aa542730328c970e74cac8c",
+        "name": "DEV-005 \u2014 Secret Masking, Reveal & Authorized Access",
+        "desc": "Implement secret masking by default and controlled reveal for authorized users.\n\n**Related:** REQ-004 \u2014 Secret Masking & Authorized Access\n**User Stories:** US-007, US-008\n**Test Cases:** TC-007, TC-008\n\n**Ready when:** Authorization rules and masking/reveal behavior are defined.",
+        "url": "https://trello.com/c/0ZikoFuU/69-dev-005-secret-masking-reveal-authorized-access",
+        "pos": 140737488486400,
+        "labels": []
+      },
+      {
+        "id": "6aa5427cd4b4158ddd5f1e30",
+        "name": "DEV-006 \u2014 Temporary Access Request & Approval",
+        "desc": "Implement the temporary secret-access request and approval workflow using a 30-minute access duration.\n\n**Related:** REQ-005 \u2014 Temporary Access Request & Approval\n**User Stories:** US-001, US-009, US-010\n**Test Cases:** TC-001, TC-009, TC-010\n\n**Ready when:** Request states, approval rules, and 30-minute duration are defined.",
+        "url": "https://trello.com/c/L0Ajco5X/70-dev-006-temporary-access-request-approval",
+        "pos": 140737488502784,
+        "labels": []
+      },
+      {
+        "id": "6aa54284b463b7c221fe1cb6",
+        "name": "DEV-007 \u2014 Temporary Grants, Expiration & Revocation",
+        "desc": "Implement temporary access grants, automatic expiration after 30 minutes, and access revocation.\n\n**Related:** REQ-006 \u2014 Access Expiration & Revocation\n**User Stories:** US-002, US-011\n**Test Cases:** TC-002, TC-011\n\n**Ready when:** Expiration and revocation rules are defined.",
+        "url": "https://trello.com/c/FpoAK7Gz/71-dev-007-temporary-grants-expiration-revocation",
+        "pos": 140737488519168,
+        "labels": []
+      },
+      {
+        "id": "6aa5428bf6b70e5b148548ed",
+        "name": "DEV-008 \u2014 Audit Trail & Security Events",
+        "desc": "Implement audit logging for sensitive actions and security-related events.\n\n**Related:** REQ-007 \u2014 Audit Logging & Security Monitoring\n**User Stories:** US-015, US-016\n**Test Cases:** TC-015, TC-016\n\n**Ready when:** Events to be logged and audit-log access rules are defined.",
+        "url": "https://trello.com/c/mveMgNai/72-dev-008-audit-trail-security-events",
+        "pos": 140737488535552,
+        "labels": []
+      },
+      {
+        "id": "6aa542929bd71e499e4b7bcf",
+        "name": "DEV-009 \u2014 Permission-Aware Search & Admin Controls",
+        "desc": "Implement permission-aware secret search/filtering and administrator access controls.\n\n**Related:** REQ-002, REQ-007\n**User Stories:** US-014, US-017\n**Test Cases:** TC-014, TC-017\n\n**Ready when:** RBAC permissions and administrator access rules are defined.",
+        "url": "https://trello.com/c/ZGKubzTS/73-dev-009-permission-aware-search-admin-controls",
+        "pos": 140737488551936,
+        "labels": []
+      },
+      {
+        "id": "6aa5429b5480123391f331fb",
+        "name": "DEV-010 \u2014 Frontend Vault, Request & Administration UI",
+        "desc": "Implement the React UI for the Secret Vault, access requests, approvals, and administration workflows.\n\n**Related:** REQ-002, REQ-003, REQ-005\n**User Stories:** US-001, US-005, US-006, US-009, US-010\n**Test Cases:** TC-001, TC-006, TC-009, TC-010\n\n**Ready when:** Figma screens and API contracts are available.",
+        "url": "https://trello.com/c/4cxAnBUx/74-dev-010-frontend-vault-request-administration-ui",
+        "pos": 140737488568320,
+        "labels": []
+      },
+      {
+        "id": "6aa542a69ee2212fd9f3dd2f",
+        "name": "OPS-001 \u2014 GitHub Actions Security Pipeline",
+        "desc": "",
+        "url": "https://trello.com/c/GQEMZgWW/75-ops-001-github-actions-security-pipeline",
+        "pos": 140737488584704,
+        "labels": []
+      },
+      {
+        "id": "6aa542e2b16c7ecb95968084",
+        "name": "REL-001 \u2014 Release Readiness, Security Sign-Off & UAT",
+        "desc": "",
+        "url": "https://trello.com/c/1mePw4Om/76-rel-001-release-readiness-security-sign-off-uat",
+        "pos": 140737488601088,
+        "labels": []
+      }
+    ],
+    "\ud83d\udfe2 IN PROGRESS": [
+      {
+        "id": "6aa77b965e363b90f204a8d1",
+        "name": "DEV-004 \u2014 Encrypted Secret Vault CRUD",
+        "desc": "Implement the core Secret Vault functionality where authorized users can manage stored secrets.\n\n**Scope:**\n\n- Create and retrieve secrets.\n- Store secrets in PostgreSQL.\n- Connect React frontend to NestJS backend.\n- Support secret types such as API keys, passwords, service tokens, database credentials, and cloud credentials.\n- Prepare encrypted storage for sensitive secret values.\n\n**Related Requirement:** REQ-003 \u2014 Secure Secret Vault\n**User Stories:** US-006, US-020\n**Test Cases:** TC-006, TC-020",
+        "url": "https://trello.com/c/01qxCUwg/82-dev-004-encrypted-secret-vault-crud",
+        "pos": 140737488371712,
+        "labels": []
+      },
+      {
+        "id": "6aa77bb26864b28804080397",
+        "name": "DEV-005 \u2014 Secret Masking, Reveal & Authorized Access",
+        "desc": "Implement protection of secret values so sensitive credentials are masked by default and are not casually displayed after creation.\n\n**Scope:**\n\n- Mask secret values in the Vault.\n- Mask the value after creating a secret.\n- Display secret details without exposing the actual value by default.\n- Prepare controlled reveal behavior for authorized users.\n\n**Related Requirement:** REQ-004 \u2014 Secret Masking & Authorized Access\n**User Stories:** US-007, US-008\n**Test Cases:** TC-007, TC-008",
+        "url": "https://trello.com/c/VZZMHHRc/83-dev-005-secret-masking-reveal-authorized-access",
+        "pos": 140737488388096,
+        "labels": []
+      }
+    ],
+    "\ud83d\udfe0 BLOCKED / REVIEW": [
+      {
+        "id": "6aa5434a7b38b6061be4fc95",
+        "name": "QA-001 \u2014 Functional Traceability Testing",
+        "desc": "TEST SCOPE\n\nTC-001 through TC-017\n\nCOVERS\n\n- Authentication\n- Session locking\n- RBAC\n- Secret creation\n- Secret masking\n- Unauthorized access\n- Access requests\n- Approval/rejection\n- Expiration\n- Revocation\n- Organization membership\n- Administrator access\n- Audit logging\n- Permission-aware search\n\nENTRY CRITERIA\n\n- Related development completed\n- Test environment available\n\nEXIT CRITERIA\n\n- Tests executed\n- Results recorded\n- Defects documented\n- Critical defects resolved",
+        "url": "https://trello.com/c/SFINPASO/78-qa-001-functional-traceability-testing",
+        "pos": 140737488355328,
+        "labels": []
+      },
+      {
+        "id": "6aa5436eade0a5efcc02bb2b",
+        "name": "QA-002 \u2014 Security Control Testing",
+        "desc": "TEST SCOPE\n\nTC-018 through TC-021\n\nCOVERS\n\n- Secret scanning\n- Dependency vulnerability scanning\n- Encryption\n- CI/CD security checks\n\nEXIT CRITERIA\n\n- Security checks executed\n- Findings documented\n- Critical findings resolved",
+        "url": "https://trello.com/c/sQSpdYOJ/79-qa-002-security-control-testing",
+        "pos": 140737488371712,
+        "labels": []
+      },
+      {
+        "id": "6aa54390a42e34bca1ec5fe6",
+        "name": "QA-003 \u2014 Abuse & Edge-Case Security Testing",
+        "desc": "EDGE CASES\n\n- Request expires before approval\n- Session expires after 30 minutes\n- User loses organization membership\n- Permission removed during active access\n- Unauthorized secret access\n- Administrator unauthorized access\n- Expired request approval attempt\n- Secret reveal after access expiration\n\nEXIT CRITERIA\n\n- All edge cases tested\n- Results documented\n- Security issues resolved",
+        "url": "https://trello.com/c/T5vWzdPx/80-qa-003-abuse-edge-case-security-testing",
+        "pos": 140737488388096,
+        "labels": []
+      },
+      {
+        "id": "6aa77c967f4ca8b669f0a9ce",
+        "name": "DEV-001 \u2014 Backend Application Foundation",
+        "desc": "Establish the NestJS backend foundation for the SentrySafe Team Vault REST API.\n\n**Scope:**\n\n- Set up the NestJS application structure.\n- Configure the backend application entry point.\n- Configure `AppModule`.\n- Configure CORS and application startup.\n- Prepare the backend for REST API feature development.\n\n**Related Requirements:** REQ-001, REQ-003\n\n**GitHub:** PR #4 \u2014 `feat: establish backend application foundation`\n\n**Status:** Blocked/Review \u2014 Awaiting teammate code review and approval before merging into `main`.\n\n**Exit Criteria:** PR is approved, CI checks pass, and the branch is merged into `main`.",
+        "url": "https://trello.com/c/54xamvVo/84-dev-001-backend-application-foundation",
+        "pos": 140737488404480,
+        "labels": []
+      }
+    ],
+    "DONE \u2705": [
+      {
+        "id": "6aa54857b19277f559b1f7dd",
+        "name": "ARC-004 \u2014 UX Flows & Figma Screens",
+        "desc": "**Design status:** Figma screens completed.",
+        "url": "https://trello.com/c/YutW5bFR/81-arc-004-ux-flows-figma-screens",
+        "pos": 140737488355328,
+        "labels": []
+      },
+      {
+        "id": "6aa7adec9fda8fffef846935",
+        "name": "DEV-001 \u2014 Backend Application Foundation",
+        "desc": "",
+        "url": "https://trello.com/c/5TGEkA7i/85-dev-001-backend-application-foundation",
+        "pos": 140737488371712,
+        "labels": []
+      }
+    ]
+  }
+}

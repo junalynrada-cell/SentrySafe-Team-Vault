@@ -1,30 +1,50 @@
+
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Lock, KeyRound, ShieldAlert, ArrowRight } from 'lucide-react';
 
+type Auth = ReturnType<typeof useAuth>;
+
 export const SessionLockModal: React.FC = () => {
   const { isLocked, user, unlockSession, logout } = useAuth();
+
+  if (!isLocked) return null;
+
+  return (
+    <SessionLockContent
+      key={user?.email ?? 'locked-session'}
+      user={user}
+      unlockSession={unlockSession}
+      logout={logout}
+    />
+  );
+};
+
+interface SessionLockContentProps {
+  user: Auth['user'];
+  unlockSession: Auth['unlockSession'];
+  logout: Auth['logout'];
+}
+
+const SessionLockContent: React.FC<SessionLockContentProps> = ({
+  user,
+  unlockSession,
+  logout,
+}) => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    if (isLocked) {
-      setPassword('');
-      setError(null);
-    }
-  }, [isLocked]);
-
-  if (!isLocked) return null;
 
   const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setIsSubmitting(true);
+
     try {
       const ok = await unlockSession(password);
+
       if (!ok) {
         setError('Incorrect password. Please try again.');
       }
@@ -64,6 +84,7 @@ export const SessionLockModal: React.FC = () => {
             <label className="text-[11px] font-medium text-zinc-400 block mb-1.5">
               Account Password
             </label>
+
             <div className="relative">
               <KeyRound className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -75,6 +96,7 @@ export const SessionLockModal: React.FC = () => {
                 placeholder="Enter password..."
               />
             </div>
+
             <div className="text-[11px] text-zinc-500 mt-1 font-mono">
               Default demo password: Password123!
             </div>

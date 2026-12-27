@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -29,20 +30,24 @@ export const SignupView: React.FC<SignupViewProps> = ({ onShowLogin }) => {
       setError('Full name must be at least 2 characters.');
       return;
     }
+
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError('Please enter a valid business email address.');
       return;
     }
+
     if (!password || password.length < 8) {
       setError('Password must be at least 8 characters.');
       return;
     }
+
     if (password !== confirmPassword) {
       setError('Passwords do not match.');
       return;
     }
 
     setIsLoading(true);
+
     try {
       await signup(name.trim(), email.trim().toLowerCase(), password);
       setIsEnrolling(true);
@@ -100,7 +105,7 @@ export const SignupView: React.FC<SignupViewProps> = ({ onShowLogin }) => {
           </div>
           <h2 className="text-xl font-bold text-white mb-2">Request Submitted</h2>
           <p className="text-sm text-zinc-400 mb-6 max-w-sm mx-auto">
-            Your account has been created and is <span className="text-amber-400 font-semibold">pending administrator review</span>. You'll be able to sign in once an Admin approves your membership and assigns your role.
+            Your account has been created and is <span className="text-amber-400 font-semibold">pending administrator review</span>. You&apos;ll be able to sign in once an Admin approves your membership and assigns your role.
           </p>
           <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5 mb-6 text-left space-y-3">
             <div className="flex items-start gap-3">
@@ -127,7 +132,7 @@ export const SignupView: React.FC<SignupViewProps> = ({ onShowLogin }) => {
               </div>
               <div>
                 <p className="text-xs font-semibold text-zinc-400">Access Granted</p>
-                <p className="text-xs text-zinc-600 mt-0.5">You'll have access based on your assigned role.</p>
+                <p className="text-xs text-zinc-600 mt-0.5">You&apos;ll have access based on your assigned role.</p>
               </div>
             </div>
           </div>
@@ -269,7 +274,7 @@ export const SignupView: React.FC<SignupViewProps> = ({ onShowLogin }) => {
                   <span>Creating Account...</span>
                 </>
               ) : (
-                <span>Create Account & Request Access</span>
+                <span>Create Account &amp; Request Access</span>
               )}
             </button>
           </form>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -22,7 +23,7 @@ interface LoginViewProps {
 type AuthStage = 'CREDENTIALS' | 'TWO_FACTOR' | 'ENROLLMENT';
 
 export const LoginView: React.FC<LoginViewProps> = ({ onShowSignup }) => {
-  const { login, verify2fa, refreshAuth } = useAuth();
+  const { login, verify2fa } = useAuth();
   const [authStage, setAuthStage] = useState<AuthStage>('CREDENTIALS');
 
   // Credentials state
@@ -41,13 +42,17 @@ export const LoginView: React.FC<LoginViewProps> = ({ onShowSignup }) => {
   const handleCredentialsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
     if (!email.trim() || !password) {
       setError('Email and password are required.');
       return;
     }
+
     setIsLoading(true);
+
     try {
       const res = await login(email.trim().toLowerCase(), password);
+
       if (res.requiresEnrollment) {
         setAuthStage('ENROLLMENT');
       } else if (res.requiresTwoFactor) {
@@ -66,11 +71,14 @@ export const LoginView: React.FC<LoginViewProps> = ({ onShowSignup }) => {
 
     if (isUsingBackupCode) {
       const cleanBackup = backupCode.trim();
+
       if (!cleanBackup) {
         setError('Please enter your recovery backup code.');
         return;
       }
+
       setIsLoading(true);
+
       try {
         await verify2fa(undefined, cleanBackup);
       } catch (err: unknown) {
@@ -82,11 +90,14 @@ export const LoginView: React.FC<LoginViewProps> = ({ onShowSignup }) => {
       }
     } else {
       const cleanTotp = totpCode.trim();
+
       if (!cleanTotp || cleanTotp.length !== 6 || !/^\d{6}$/.test(cleanTotp)) {
         setError('Please enter the 6-digit verification code from Google Authenticator.');
         return;
       }
+
       setIsLoading(true);
+
       try {
         await verify2fa(cleanTotp);
       } catch (err: unknown) {
@@ -161,7 +172,9 @@ export const LoginView: React.FC<LoginViewProps> = ({ onShowSignup }) => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-1">Password</label>
+                <label className="block text-xs font-medium text-zinc-400 mb-1">
+                  Password
+                </label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                   <input
@@ -178,7 +191,11 @@ export const LoginView: React.FC<LoginViewProps> = ({ onShowSignup }) => {
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors"
                   >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -205,7 +222,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onShowSignup }) => {
 
             <div className="mt-4 pt-3.5 border-t border-zinc-800/60">
               <p className="text-[11px] text-zinc-500 text-center mb-2">
-                Don't have an account?
+                Don&apos;t have an account?
               </p>
               <button
                 id="show-signup"
@@ -234,6 +251,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onShowSignup }) => {
                 ? 'Backup Code Authentication'
                 : 'Two-Factor Authentication'}
             </h2>
+
             <p className="text-xs text-zinc-500 mb-4">
               {isUsingBackupCode
                 ? 'Enter one of your 8-character recovery backup codes.'

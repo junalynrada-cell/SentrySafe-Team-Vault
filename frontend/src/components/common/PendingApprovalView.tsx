@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -95,7 +96,7 @@ export const PendingApprovalView: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-zinc-500">Vault access</p>
-                  <p className="text-xs text-zinc-600 mt-0.5">Once approved, you'll have role-based access to the SentrySafe vault.</p>
+                  <p className="text-xs text-zinc-600 mt-0.5">Once approved, you&apos;ll have role-based access to the SentrySafe vault.</p>
                 </div>
               </div>
             </div>

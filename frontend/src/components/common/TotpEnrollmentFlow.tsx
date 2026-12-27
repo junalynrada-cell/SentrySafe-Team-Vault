@@ -1,10 +1,10 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { useAuth } from '../../context/AuthContext';
 import {
-  Shield,
-  QrCode,
   Copy,
   Check,
   Download,
@@ -45,11 +45,14 @@ export const TotpEnrollmentFlow: React.FC<TotpEnrollmentFlowProps> = ({
   // Initialize enrollment on mount
   useEffect(() => {
     let active = true;
+
     const init = async () => {
       setIsLoading(true);
       setError(null);
+
       try {
         const res = await enroll2fa();
+
         if (active) {
           setQrCodeUrl(res.qrCodeUrl);
           setManualKey(res.manualKey);
@@ -66,6 +69,7 @@ export const TotpEnrollmentFlow: React.FC<TotpEnrollmentFlowProps> = ({
     };
 
     void init();
+
     return () => {
       active = false;
     };
@@ -73,6 +77,7 @@ export const TotpEnrollmentFlow: React.FC<TotpEnrollmentFlowProps> = ({
 
   const handleCopyKey = () => {
     if (!manualKey) return;
+
     navigator.clipboard.writeText(manualKey);
     setCopiedKey(true);
     setTimeout(() => setCopiedKey(false), 2000);
@@ -83,12 +88,14 @@ export const TotpEnrollmentFlow: React.FC<TotpEnrollmentFlowProps> = ({
     setError(null);
 
     const clean = verifyCode.trim();
+
     if (!clean || clean.length !== 6 || !/^\d{6}$/.test(clean)) {
       setError('Please enter the exact 6-digit code from Google Authenticator.');
       return;
     }
 
     setIsLoading(true);
+
     try {
       const res = await verifyEnrollment(clean);
       setBackupCodes(res.backupCodes);
@@ -122,11 +129,14 @@ export const TotpEnrollmentFlow: React.FC<TotpEnrollmentFlowProps> = ({
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
+
     link.href = url;
     link.download = 'sentrysafe-backup-codes.txt';
+
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+
     URL.revokeObjectURL(url);
   };
 
@@ -138,6 +148,7 @@ export const TotpEnrollmentFlow: React.FC<TotpEnrollmentFlowProps> = ({
 
     setIsLoading(true);
     setError(null);
+
     try {
       await completeEnrollment();
       onComplete();
@@ -148,7 +159,7 @@ export const TotpEnrollmentFlow: React.FC<TotpEnrollmentFlowProps> = ({
     }
   };
 
-  // Format manual key into 4-character chunks for legibility (e.g. ABCD EFGH ...)
+  // Format manual key into 4-character chunks for legibility
   const formattedKey = manualKey
     ? manualKey.match(/.{1,4}/g)?.join(' ') || manualKey
     : '';
@@ -233,10 +244,13 @@ export const TotpEnrollmentFlow: React.FC<TotpEnrollmentFlowProps> = ({
                 <span className="text-xs">Generating secure key...</span>
               </div>
             ) : (
-              <img
+              <Image
                 id="totp-qr-code"
                 src={qrCodeUrl}
                 alt="Google Authenticator QR Code"
+                width={192}
+                height={192}
+                unoptimized
                 className="w-48 h-48 rounded-lg bg-white p-2 border border-zinc-700 shadow-md"
               />
             )}
@@ -291,6 +305,7 @@ export const TotpEnrollmentFlow: React.FC<TotpEnrollmentFlowProps> = ({
                 Back
               </button>
             )}
+
             <button
               id="totp-added-btn"
               type="button"
@@ -298,7 +313,7 @@ export const TotpEnrollmentFlow: React.FC<TotpEnrollmentFlowProps> = ({
               disabled={isLoading || !qrCodeUrl}
               className="flex-1 py-2 bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 disabled:opacity-60 text-white font-semibold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg shadow-indigo-950/40"
             >
-              <span>I've Added It</span>
+              <span>I&apos;ve Added It</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

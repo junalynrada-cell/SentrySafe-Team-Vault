@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -11,8 +12,31 @@ interface DeleteSecretModalProps {
   onSecretDeleted: () => void;
 }
 
+interface DeleteSecretContentProps {
+  onClose: () => void;
+  secret: SecretItem;
+  onSecretDeleted: () => void;
+}
+
 export const DeleteSecretModal: React.FC<DeleteSecretModalProps> = ({
   isOpen,
+  onClose,
+  secret,
+  onSecretDeleted,
+}) => {
+  if (!isOpen || !secret) return null;
+
+  return (
+    <DeleteSecretContent
+      key={secret.id}
+      onClose={onClose}
+      secret={secret}
+      onSecretDeleted={onSecretDeleted}
+    />
+  );
+};
+
+const DeleteSecretContent: React.FC<DeleteSecretContentProps> = ({
   onClose,
   secret,
   onSecretDeleted,
@@ -20,26 +44,17 @@ export const DeleteSecretModal: React.FC<DeleteSecretModalProps> = ({
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Reset state whenever secret changes
-  useEffect(() => {
-    if (secret) {
-      setError(null);
-      setIsDeleting(false);
-    }
-  }, [secret]);
-
   // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen && !isDeleting) {
+      if (e.key === 'Escape' && !isDeleting) {
         onClose();
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose, isDeleting]);
-
-  if (!isOpen || !secret) return null;
+  }, [onClose, isDeleting]);
 
   const handleDelete = async () => {
     setError(null);
@@ -50,8 +65,9 @@ export const DeleteSecretModal: React.FC<DeleteSecretModalProps> = ({
       onSecretDeleted();
       onClose();
     } catch (err: unknown) {
-      // Keep the modal open and show the error — do not crash
-      setError((err as Error).message || 'Failed to delete secret. Please try again.');
+      setError(
+        (err as Error).message || 'Failed to delete secret. Please try again.'
+      );
       setIsDeleting(false);
     }
   };
@@ -108,19 +124,24 @@ export const DeleteSecretModal: React.FC<DeleteSecretModalProps> = ({
             <div className="text-xs text-rose-700 dark:text-rose-300 space-y-1">
               <p>
                 You are about to permanently delete{' '}
-                <strong className="font-semibold">&ldquo;{secret.name}&rdquo;</strong>.
+                <strong className="font-semibold">
+                  &ldquo;{secret.name}&rdquo;
+                </strong>.
               </p>
               <p>
                 Environment:{' '}
-                <span className={`font-mono font-semibold ${envColor}`}>{envLabel}</span>
+                <span className={`font-mono font-semibold ${envColor}`}>
+                  {envLabel}
+                </span>
               </p>
               <p className="text-rose-600/80 dark:text-rose-400/80">
-                All active access grants and pending requests for this secret will be revoked immediately.
+                All active access grants and pending requests for this secret
+                will be revoked immediately.
               </p>
             </div>
           </div>
 
-          {/* Error state — shown if deletion fails */}
+          {/* Error state */}
           {error && (
             <div className="p-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/60 rounded-xl text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
@@ -128,19 +149,27 @@ export const DeleteSecretModal: React.FC<DeleteSecretModalProps> = ({
             </div>
           )}
 
-          {/* Secret info summary (no plaintext) */}
+          {/* Secret info summary */}
           <div className="p-3 bg-slate-50 dark:bg-zinc-950/60 border border-slate-200 dark:border-zinc-800 rounded-xl space-y-1.5 text-[11px]">
             <div className="flex justify-between">
               <span className="text-slate-500 dark:text-zinc-500">Type</span>
-              <span className="text-slate-700 dark:text-zinc-300 font-mono">{secret.resource_type.replace('_', ' ')}</span>
+              <span className="text-slate-700 dark:text-zinc-300 font-mono">
+                {secret.resource_type.replace('_', ' ')}
+              </span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500 dark:text-zinc-500">Team</span>
-              <span className="text-slate-700 dark:text-zinc-300">{secret.owner_team}</span>
+              <span className="text-slate-700 dark:text-zinc-300">
+                {secret.owner_team}
+              </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-zinc-500">Access Level</span>
-              <span className="text-slate-700 dark:text-zinc-300 font-mono">{secret.access_level}</span>
+              <span className="text-slate-500 dark:text-zinc-500">
+                Access Level
+              </span>
+              <span className="text-slate-700 dark:text-zinc-300 font-mono">
+                {secret.access_level}
+              </span>
             </div>
           </div>
         </div>

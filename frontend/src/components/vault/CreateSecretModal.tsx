@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -28,7 +29,7 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
   const [ownerTeam, setOwnerTeam] = useState('Core Infrastructure');
   const [accessLevel, setAccessLevel] = useState('RESTRICTED');
   const [plaintextValue, setPlaintextValue] = useState('');
-  const [requiresApproval, setRequiresApproval] = useState(true);
+  const [requiresApproval] = useState(true);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +41,7 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
         onClose();
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
@@ -48,10 +50,12 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
     if (!name.trim()) {
       setError('Secret name is required.');
       return;
     }
+
     if (!plaintextValue.trim()) {
       setError('Secret value (password/credential) is required.');
       return;
@@ -99,18 +103,24 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
             <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950 border border-purple-200 dark:border-purple-800/60 flex items-center justify-center text-purple-600 dark:text-purple-400 shrink-0">
               <KeyRound className="w-5 h-5" />
             </div>
+
             <div>
-              <h3 id="create-secret-modal-title" className="text-sm font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+              <h3
+                id="create-secret-modal-title"
+                className="text-sm font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2"
+              >
                 <span>Create New Secret</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-800/60 font-semibold">
                   ADMIN ONLY
                 </span>
               </h3>
+
               <p className="text-xs text-slate-500 dark:text-zinc-400">
                 Encrypted at rest with AES-256-GCM hardware key before database storage.
               </p>
             </div>
           </div>
+
           <button
             onClick={onClose}
             aria-label="Close dialog"
@@ -121,7 +131,10 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
+        <form
+          onSubmit={handleSubmit}
+          className="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1"
+        >
           {error && (
             <div className="p-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/60 rounded-xl text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
@@ -135,6 +148,7 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
               <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
                 Secret Name *
               </label>
+
               <input
                 type="text"
                 value={name}
@@ -150,6 +164,7 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
               <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
                 Owner Team *
               </label>
+
               <input
                 type="text"
                 value={ownerTeam}
@@ -167,6 +182,7 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
               <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
                 Resource Type
               </label>
+
               <select
                 value={resourceType}
                 onChange={(e) => setResourceType(e.target.value)}
@@ -184,6 +200,7 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
               <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
                 Environment
               </label>
+
               <select
                 value={environment}
                 onChange={(e) => setEnvironment(e.target.value)}
@@ -200,6 +217,7 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
               <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
                 Access Policy
               </label>
+
               <select
                 value={accessLevel}
                 onChange={(e) => setAccessLevel(e.target.value)}
@@ -216,6 +234,7 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
             <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
               Description
             </label>
+
             <input
               type="text"
               value={description}
@@ -231,11 +250,13 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
               <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">
                 Plaintext Secret Value / Password *
               </label>
+
               <span className="text-[10px] text-slate-500 dark:text-zinc-500 font-mono flex items-center gap-1">
                 <Lock className="w-3 h-3" />
                 Will be AES-256-GCM encrypted
               </span>
             </div>
+
             <input
               type="text"
               value={plaintextValue}
@@ -244,6 +265,7 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
               className="w-full min-h-[40px] px-3 py-2 bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl text-xs font-mono text-emerald-700 dark:text-emerald-400 placeholder-slate-400 dark:placeholder-zinc-600 focus:outline-none focus:border-purple-500 transition-colors"
               required
             />
+
             <p className="text-[10px] text-slate-500 dark:text-zinc-500 mt-1">
               Use fake demo credentials only (e.g. DEMO-PASSWORD-123). Never use real passwords.
             </p>
@@ -258,13 +280,18 @@ export const CreateSecretModal: React.FC<CreateSecretModalProps> = ({
             >
               Cancel
             </button>
+
             <button
               type="submit"
               disabled={isSubmitting}
               className="min-h-[44px] px-5 py-2 bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-md active:scale-95"
             >
               <Shield className="w-3.5 h-3.5" />
-              <span>{isSubmitting ? 'Encrypting & Storing...' : 'Create & Encrypt Secret'}</span>
+              <span>
+                {isSubmitting
+                  ? 'Encrypting & Storing...'
+                  : 'Create & Encrypt Secret'}
+              </span>
             </button>
           </div>
         </form>
